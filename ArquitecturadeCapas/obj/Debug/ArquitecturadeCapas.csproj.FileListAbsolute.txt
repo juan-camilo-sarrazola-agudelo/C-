@@ -53,13 +53,13 @@ C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\roslyn\VBCSCompil
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaEntidad.dll
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaNegocio.dll
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
-C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaDatos.dll
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaEntidad.pdb
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaNegocio.pdb
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
-C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaDatos.pdb
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\obj\Debug\ArquitecturadeCapas.csproj.AssemblyReference.cache
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\obj\Debug\ArquitecturadeCapas.csproj.CoreCompileInputs.cache
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\obj\Debug\Arquitec.A2294632.Up2Date
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\obj\Debug\ArquitecturadeCapas.dll
 C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\obj\Debug\ArquitecturadeCapas.pdb
+C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaDatos.dll
+C:\Users\El Sarra\Desktop\Capas Renata\ArquitecturadeCapas\bin\CapaDatos.pdb

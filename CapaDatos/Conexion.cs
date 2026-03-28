@@ -1,30 +1,32 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CapaDatos
 {
     public class CONEXION
     {
-        public SqlConnection conectar(String cnx)
+        public SqlConnection conectar(string cnx)
         {
             try
             {
-                SqlConnection oconectar = new SqlConnection(ConfigurationSettings.AppSettings[cnx].ToString());
-                oconectar.Open(); //Abrir la base de datos
+                // Validar que exista la cadena de conexión
+                var connectionString = ConfigurationManager.ConnectionStrings[cnx];
+
+                if (connectionString == null)
+                {
+                    throw new Exception("No se encontró la cadena de conexión: " + cnx);
+                }
+
+                // Crear conexión SIN abrirla
+                SqlConnection oconectar = new SqlConnection(connectionString.ConnectionString);
+
                 return oconectar;
             }
             catch (Exception err)
             {
-                throw new Exception(err.Message);
+                throw new Exception("Error al conectar: " + err.Message);
             }
-
-
         }
-
     }
 }
