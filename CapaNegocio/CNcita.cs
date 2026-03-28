@@ -13,21 +13,24 @@ namespace CapaNegocio
         {
             using (SqlConnection cn = conexion.conectar("hospital"))
             {
-                SqlCommand cmd = new SqlCommand(
+                cn.Open(); // 🔥 FALTABA ESTO
+
+                using (SqlCommand cmd = new SqlCommand(
                     "INSERT INTO dbocitas (cod_cita, fecha, hora, idpaciente, idmedico, valor, diagnostico, nomacompanante, activo) " +
-                    "VALUES (@cod_cita, @fecha, @hora, @idpaciente, @idmedico, @valor, @diagnostico, @nomacompanante, @activo)", cn);
+                    "VALUES (@cod_cita, @fecha, @hora, @idpaciente, @idmedico, @valor, @diagnostico, @nomacompanante, @activo)", cn))
+                {
+                    cmd.Parameters.AddWithValue("@cod_cita", cita.Cod_citas);
+                    cmd.Parameters.AddWithValue("@fecha", cita.Fecha);
+                    cmd.Parameters.AddWithValue("@hora", cita.Hora);
+                    cmd.Parameters.AddWithValue("@idpaciente", cita.Idpaciente);
+                    cmd.Parameters.AddWithValue("@idmedico", cita.Idmedico);
+                    cmd.Parameters.AddWithValue("@valor", cita.Valor);
+                    cmd.Parameters.AddWithValue("@diagnostico", cita.Diagnostico);
+                    cmd.Parameters.AddWithValue("@nomacompanante", cita.Nomacompanante);
+                    cmd.Parameters.AddWithValue("@activo", cita.Activo);
 
-                cmd.Parameters.AddWithValue("@cod_cita", cita.Cod_citas);
-                cmd.Parameters.AddWithValue("@fecha", cita.Fecha);
-                cmd.Parameters.AddWithValue("@hora", cita.Hora);
-                cmd.Parameters.AddWithValue("@idpaciente", cita.Idpaciente);
-                cmd.Parameters.AddWithValue("@idmedico", cita.Idmedico);
-                cmd.Parameters.AddWithValue("@valor", cita.Valor);
-                cmd.Parameters.AddWithValue("@diagnostico", cita.Diagnostico);
-                cmd.Parameters.AddWithValue("@nomacompanante", cita.Nomacompanante);
-                cmd.Parameters.AddWithValue("@activo", cita.Activo);
-
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
             }
         }
 
@@ -35,16 +38,17 @@ namespace CapaNegocio
         {
             using (SqlConnection cn = conexion.conectar("hospital"))
             {
-                SqlCommand cmd = new SqlCommand(
+                using (SqlCommand cmd = new SqlCommand(
                     "SELECT cod_cita, fecha, hora, idpaciente, idmedico, valor, diagnostico, nomacompanante, activo " +
-                    "FROM dbocitas WHERE cod_cita = @cod_cita", cn);
+                    "FROM dbocitas WHERE cod_cita = @cod_cita", cn))
+                {
+                    cmd.Parameters.AddWithValue("@cod_cita", cita.Cod_citas);
 
-                cmd.Parameters.AddWithValue("@cod_cita", cita.Cod_citas);
-
-                SqlDataAdapter da = new SqlDataAdapter(cmd);
-                DataSet ds = new DataSet();
-                da.Fill(ds);
-                return ds;
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    return ds;
+                }
             }
         }
 
@@ -52,7 +56,7 @@ namespace CapaNegocio
         {
             using (SqlConnection cn = conexion.conectar("hospital"))
             {
-                cn.Open();
+                cn.Open(); // ✔ correcto
 
                 using (SqlCommand cmd = new SqlCommand(
                     "DELETE FROM dbocitas WHERE cod_cita = @cod_cita", cn))
