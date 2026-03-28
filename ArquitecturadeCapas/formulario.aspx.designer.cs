@@ -42,13 +42,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.TextBox txtcod_citas;
 
         /// <summary>
-        /// Control BtnConsultaC.
+        /// Control btnGuardar.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BtnConsultaC;
+        protected global::System.Web.UI.WebControls.Button btnGuardar;
 
         /// <summary>
         /// Control lblfecha.
@@ -78,22 +78,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lblHora;
 
         /// <summary>
-        /// Control TextBox3.
+        /// Control txthora.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox3;
-
-        /// <summary>
-        /// Control btnConsultap.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnConsultap;
+        protected global::System.Web.UI.WebControls.TextBox txthora;
 
         /// <summary>
         /// Control lblidpaciente.
@@ -105,13 +96,22 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lblidpaciente;
 
         /// <summary>
-        /// Control TextBox4.
+        /// Control txtidpaciente.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox4;
+        protected global::System.Web.UI.WebControls.TextBox txtidpaciente;
+
+        /// <summary>
+        /// Control btnconsultarcita.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnconsultarcita;
 
         /// <summary>
         /// Control Label5.
@@ -132,15 +132,6 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label Label11;
 
         /// <summary>
-        /// Control Button4.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button4;
-
-        /// <summary>
         /// Control lblidmedico.
         /// </summary>
         /// <remarks>
@@ -150,13 +141,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lblidmedico;
 
         /// <summary>
-        /// Control TextBox6.
+        /// Control txtidmedico.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox6;
+        protected global::System.Web.UI.WebControls.TextBox txtidmedico;
 
         /// <summary>
         /// Control Label7.
@@ -177,13 +168,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label Label12;
 
         /// <summary>
-        /// Control btnguardar.
+        /// Control btnanularcita.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnguardar;
+        protected global::System.Web.UI.WebControls.Button btnanularcita;
 
         /// <summary>
         /// Control lblvalor.
@@ -195,13 +186,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lblvalor;
 
         /// <summary>
-        /// Control TextBox7.
+        /// Control txtvalor.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox7;
+        protected global::System.Web.UI.WebControls.TextBox txtvalor;
 
         /// <summary>
         /// Control lbldignostico.
@@ -213,13 +204,13 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lbldignostico;
 
         /// <summary>
-        /// Control TextBox8.
+        /// Control txtdignostico.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox8;
+        protected global::System.Web.UI.WebControls.TextBox txtdignostico;
 
         /// <summary>
         /// Control lblrespuesta.
@@ -240,12 +231,12 @@ namespace ArquitecturadeCapas
         protected global::System.Web.UI.WebControls.Label lblNAcompañante;
 
         /// <summary>
-        /// Control TextBox9.
+        /// Control txtNacompañante.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox9;
+        protected global::System.Web.UI.WebControls.TextBox txtNacompañante;
     }
 }

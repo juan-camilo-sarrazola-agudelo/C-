@@ -8,20 +8,23 @@ using System.Threading.Tasks;
 
 namespace CapaDatos
 {
-    public class Conexion
+    public class CONEXION
     {
-        public SqlConnection conectar(string Cnx) // es una funcion para abrir la base de datos
+        public SqlConnection conectar(String cnx)
         {
-            try // desactiva la recoleccion automatica de errores
+            try
             {
-                SqlConnection oconectar = new SqlConnection(ConfigurationSettings.AppSettings[Cnx].ToString());
-                oconectar.Open(); // abrir la base de datos
-                return oconectar; // se lo retorna al que lo necesite
+                SqlConnection oconectar = new SqlConnection(ConfigurationSettings.AppSettings[cnx].ToString());
+                oconectar.Open(); //Abrir la base de datos
+                return oconectar;
             }
             catch (Exception err)
             {
-                throw new Exception(err.Message); // solo se ejecuta si hay error
+                throw new Exception(err.Message);
             }
+
+
         }
+
     }
 }

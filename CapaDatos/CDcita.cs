@@ -1,67 +1,65 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using CapaEntidad;
-
+using System.Configuration; // Asegúrate de tener esta referencia para usar ConfigurationManager
+using System.Collections.Generic;
 
 
 namespace CapaDatos
 {
-    public class CDcita
+    public class CDCITA
     {
-        Conexion oconexion = new Conexion();
-        SqlCommand ocmd = new SqlCommand();
+        CONEXION oconexion = new CONEXION();
 
-        public bool Guardar_cita(CEcita ocitas) // de CECitas recibe la información para guardar citas
+        public bool Guardar_cita(CEcita ocitas)
         {
-            // Se realiza un CRUD dependiendo de los procedimientos almacenados
-            try // desactiva la recolección automática de errores
+            try
             {
-                ocmd.CommandType = CommandType.StoredProcedure; // comando de sql para abrir la conexión
-                ocmd.Connection = oconexion.conectar("BDHospital"); // se emplea para conectar
+                SqlCommand ocmd = new SqlCommand();
+                ocmd.CommandType = CommandType.StoredProcedure;
+                ocmd.Connection = oconexion.conectar("hospital");
                 ocmd.CommandText = "Actualizar_cita";
 
-                ocmd.Parameters.Add("@cod_cita", ocitas.Cod_citas);
-                ocmd.Parameters.Add("@fecha", ocitas.Fecha);
-                ocmd.Parameters.Add("@id_paciente", ocitas.Idpaciente);
-                ocmd.Parameters.Add("@id_medico", ocitas.Idmedico);
-                ocmd.Parameters.Add("@valor", ocitas.Valor);
-                ocmd.Parameters.Add("@diagnostico", ocitas.Diagnostico);
-                ocmd.Parameters.Add("@nom_acompanante", ocitas.Nomacompanante);
-                ocmd.Parameters.Add("@activo", ocitas.Activo);
+                // Todos estos nombres ahora coinciden exactamente con tu SQL
+                ocmd.Parameters.AddWithValue("@cod_cita", ocitas.Cod_citas);
+                ocmd.Parameters.AddWithValue("@fecha", ocitas.Fecha);
+                ocmd.Parameters.AddWithValue("@hora", ocitas.Hora);
+                ocmd.Parameters.AddWithValue("@idpaciente", ocitas.Idpaciente);
+                ocmd.Parameters.AddWithValue("@idmedico", ocitas.Idmedico);
+                ocmd.Parameters.AddWithValue("@valor", ocitas.Valor);
+                ocmd.Parameters.AddWithValue("@diagnostico", ocitas.Diagnostico);
+                ocmd.Parameters.AddWithValue("@nomacompanante", ocitas.Nomacompanante);
+                ocmd.Parameters.AddWithValue("@activo", ocitas.Activo);
+
+
 
                 ocmd.ExecuteNonQuery();
+                ocmd.Connection.Close();
                 return true;
             }
             catch (Exception err)
             {
-                throw new Exception(err.Message); // solo se ejecuta si hay error
+                throw new Exception(err.Message);
             }
-
-
         }
 
+        // NUEVO: Método para Anular
         public bool Anular_cita(CEcita ocitas)
         {
             try
             {
                 SqlCommand ocmd = new SqlCommand();
-
                 ocmd.CommandType = CommandType.StoredProcedure;
-                ocmd.Connection = oconexion.conectar("BDHospital");
+                ocmd.Connection = oconexion.conectar("hospital");
+                ocmd.CommandText = "anular_cita";
+                ocmd.Parameters.AddWithValue("@activo", ocitas.Activo);
 
-                // ✅ Nombre correcto del procedimiento
-                ocmd.CommandText = "dbo.anular_cita";
-
-                // ✅ Parámetro correcto (sin espacios)
+                // Cambié @Cod_cita por @pdcod_cita porque así está en tu script de SQL
                 ocmd.Parameters.AddWithValue("@pdcod_cita", ocitas.Cod_citas);
-                ocmd.ExecuteNonQuery();
-                ocmd.Connection.Close(); // ✅ cerrar conexión
 
+                ocmd.ExecuteNonQuery();
+                ocmd.Connection.Close();
                 return true;
             }
             catch (Exception err)
@@ -70,38 +68,26 @@ namespace CapaDatos
             }
         }
 
-        public DataSet Consultar_cita(CEcita ocitas)
+        public DataSet Consultar_cita(CEcita oecita)
         {
-            try
+            DataSet ds = new DataSet();
+            using (SqlConnection con = oconexion.conectar("hospital"))
             {
-                SqlCommand ocmd = new SqlCommand();
+                if (con.State != ConnectionState.Open) con.Open();
+                using (SqlCommand cmd = new SqlCommand("Consultar_cita", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@cod_cita", oecita.Cod_citas);
 
-                ocmd.CommandType = CommandType.StoredProcedure;
-                ocmd.Connection = oconexion.conectar("BDHospital");
-
-                // ✅ Nombre correcto del procedimiento
-                ocmd.CommandText = "dbo.consultar_citas";
-
-                // ✅ Parámetro correcto (sin espacios y mismo nombre que en SQL)
-                ocmd.Parameters.AddWithValue("@pdcod_cita", ocitas.Cod_citas);
-
-                SqlDataAdapter da = new SqlDataAdapter(ocmd);
-                DataSet ds = new DataSet();
-
-                da.Fill(ds);
-
-                ocmd.Connection.Close(); // ✅ cerrar conexión
-
-                return ds;
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(ds);
+                    }
+                }
             }
-            catch (Exception err)
-            {
-                throw new Exception(err.Message);
-            }
+            return ds;
         }
 
 
-
     }
-
 }

@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\El Sarra\\Desktop\\Capas Renata\\ArquitecturadeCapas\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D13C6CFB-F6E1-4330-AAB0-1C5FEB05D056}|ArquitecturadeCapas.csproj|c:\\users\\el sarra\\desktop\\capas renata\\arquitecturadecapas\\formulario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D13C6CFB-F6E1-4330-AAB0-1C5FEB05D056}|ArquitecturadeCapas.csproj|solutionrelative:formulario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D13C6CFB-F6E1-4330-AAB0-1C5FEB05D056}|ArquitecturadeCapas.csproj|c:\\users\\el sarra\\desktop\\capas renata\\arquitecturadecapas\\formulario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{D13C6CFB-F6E1-4330-AAB0-1C5FEB05D056}|ArquitecturadeCapas.csproj|solutionrelative:formulario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     }
@@ -31,19 +27,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "formulario.aspx.cs",
-              "DocumentMoniker": "C:\\Users\\El Sarra\\Desktop\\Capas Renata\\ArquitecturadeCapas\\formulario.aspx.cs",
-              "RelativeDocumentMoniker": "formulario.aspx.cs",
-              "ToolTip": "C:\\Users\\El Sarra\\Desktop\\Capas Renata\\ArquitecturadeCapas\\formulario.aspx.cs",
-              "RelativeToolTip": "formulario.aspx.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAAwB4AAABFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T00:18:36.434Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "formulario.aspx",
               "DocumentMoniker": "C:\\Users\\El Sarra\\Desktop\\Capas Renata\\ArquitecturadeCapas\\formulario.aspx",
               "RelativeDocumentMoniker": "formulario.aspx",
@@ -51,7 +34,7 @@
               "RelativeToolTip": "formulario.aspx",
               "LogicalView": "7651a702-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-03-25T23:24:54.627Z",
+              "WhenOpened": "2026-03-28T04:20:00.282Z",
               "EditorCaption": ""
             }
           ]

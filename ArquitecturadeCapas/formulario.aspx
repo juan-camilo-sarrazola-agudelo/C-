@@ -55,19 +55,19 @@
     <form id="form1" runat="server">
     <table class="auto-style1">
         <tr>
-            <td class="auto-style3">&nbsp;</td>
-            <td class="auto-style5">&nbsp;</td>
-            <td>&nbsp;</td>
+            <td class="auto-style4"></td>
+            <td class="auto-style6"></td>
+            <td class="auto-style2"></td>
         </tr>
         <tr>
-            <td class="auto-style3">
+            <td class="auto-style10">
                 <asp:Label ID="lblCod_citas" runat="server" Text="Codigo Cita:"></asp:Label>
             </td>
-            <td class="auto-style5">
+            <td class="auto-style11">
                 <asp:TextBox ID="txtcod_citas" runat="server"></asp:TextBox>
             </td>
-            <td>
-                <asp:Button ID="BtnConsultaC" runat="server" Text="Consulta  Citas " />
+            <td class="auto-style12">
+                <asp:Button ID="btnGuardar" runat="server" Text="Guardar Cita" OnClick="btnGuardar_Click" />
             </td>
         </tr>
         <tr>
@@ -84,20 +84,21 @@
                 <asp:Label ID="lblHora" runat="server" Text="Hora:"></asp:Label>
             </td>
             <td class="auto-style5">
-                <asp:TextBox ID="TextBox3" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txthora" runat="server"></asp:TextBox>
             </td>
             <td>
-                <asp:Button ID="btnConsultap" runat="server" Text="Consultar Paciente" />
-            </td>
+                &nbsp;</td>
         </tr>
         <tr>
             <td class="auto-style3">
                 <asp:Label ID="lblidpaciente" runat="server" Text="ID Paciente:"></asp:Label>
             </td>
             <td class="auto-style5">
-                <asp:TextBox ID="TextBox4" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtidpaciente" runat="server"></asp:TextBox>
             </td>
-            <td>&nbsp;</td>
+            <td>
+                <asp:Button ID="btnconsultarcita" runat="server" Text="Consultar cita" OnClick="btnconsultarcita_Click" />
+            </td>
         </tr>
         <tr>
             <td class="auto-style4">
@@ -107,15 +108,14 @@
                 <asp:Label ID="Label11" runat="server" Text="Label"></asp:Label>
             </td>
             <td class="auto-style2">
-                <asp:Button ID="Button4" runat="server" Text="Modificar" />
-            </td>
+                &nbsp;</td>
         </tr>
         <tr>
             <td class="auto-style4">
                 <asp:Label ID="lblidmedico" runat="server" Text="ID Medico:"></asp:Label>
             </td>
             <td class="auto-style6">
-                <asp:TextBox ID="TextBox6" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtidmedico" runat="server"></asp:TextBox>
             </td>
             <td class="auto-style2">
                 &nbsp;</td>
@@ -128,7 +128,7 @@
                 <asp:Label ID="Label12" runat="server" Text="Label"></asp:Label>
             </td>
             <td class="auto-style2">
-                <asp:Button ID="btnguardar" runat="server" Text="Guardar" OnClick="btnguardar_Click" />
+                <asp:Button ID="btnanularcita" runat="server" Text="Anular Cita" OnClick="btnanularcita_Click" />
             </td>
         </tr>
         <tr>
@@ -136,7 +136,7 @@
                 <asp:Label ID="lblvalor" runat="server" Text="Valor:"></asp:Label>
             </td>
             <td class="auto-style8">
-                <asp:TextBox ID="TextBox7" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtvalor" runat="server"></asp:TextBox>
             </td>
             <td class="auto-style9"></td>
         </tr>
@@ -145,7 +145,7 @@
                 <asp:Label ID="lbldignostico" runat="server" Text="Diagnostico:"></asp:Label>
             </td>
             <td class="auto-style6">
-                <asp:TextBox ID="TextBox8" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtdignostico" runat="server"></asp:TextBox>
             </td>
             <td class="auto-style2">
                 <asp:Label ID="lblrespuesta" runat="server" Text="Label"></asp:Label>
@@ -156,7 +156,7 @@
                 <asp:Label ID="lblNAcompañante" runat="server" Text="Nombre del Acompañante:"></asp:Label>
             </td>
             <td class="auto-style5">
-                <asp:TextBox ID="TextBox9" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtNacompañante" runat="server"></asp:TextBox>
             </td>
             <td>&nbsp;</td>
         </tr>
@@ -212,3 +212,4 @@
     </form>
 </body>
 </html>
+
